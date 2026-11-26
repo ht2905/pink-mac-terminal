@@ -56,7 +56,7 @@ flowchart TD
 Clone the repository and execute the installer:
 
 ```bash
-git clone https://github.com/<username>/pink-mac-terminal.git
+git clone https://github.com/ht2905/pink-mac-terminal.git
 cd pink-mac-terminal
 chmod +x install.sh cleanup.sh
 ./install.sh
