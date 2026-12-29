@@ -120,3 +120,9 @@ All modifications are preceded by an automated backup routine:
 - **Operating System**: macOS 12 (Monterey) or later (Apple Silicon `arm64` and Intel `x86_64`).
 - **Default Shell**: `zsh` (macOS default).
 - **Network Access**: Required during initial setup to download fonts and clone Oh My Zsh plugins from GitHub.
+
+---
+
+## License
+
+MIT License. Copyright (c) 2026 Tran Quoc Hoang. See [LICENSE](LICENSE).
