@@ -8,8 +8,8 @@ A turn-key terminal customization suite engineered to transform a stock macOS Te
 
 ```mermaid
 flowchart TD
-    A["Clone and run install.sh"] --> B["1. Automatic Backup & Preservation"]
-    B --> B1["Backup shell dotfiles to ~/.terminal_pink_backup_*"]
+    A["Clone and run install.sh"] --> B["1. Original-State Manifest"]
+    B --> B1["Snapshot dotfiles, symlinks & com.apple.Terminal.plist to ~/.local/state/pink-mac-terminal/"]
     B --> B2["Harvest aliases to ~/.zsh_aliases"]
     B --> B3["Harvest custom PATH/exports to ~/.zsh_custom_legacy"]
     B --> B4["Reset com.apple.Terminal default settings"]
@@ -31,15 +31,15 @@ flowchart TD
     E1 & E2 & E3 --> F["Pink Terminal Environment Ready"]
 
     F --> G["Post-Setup Management: Run cleanup.sh"]
-    G --> H["Option 1: Integrate settings and delete backup folder"]
-    G --> I["Option 2: Rollback to original state and delete backup folder"]
+    G --> H["Option 1/3: Keep pink setup and remove backup snapshots"]
+    G --> I["Option 2: Rollback exact pre-install state from manifest"]
 ```
 
 ---
 
 ## Features
 
-- **Non-Destructive Automation**: Automatically captures a full snapshot of all existing shell files before making any modifications.
+- **Non-Destructive Automation**: Automatically captures a manifest-tracked original snapshot in `~/.local/state/pink-mac-terminal/` before making any modifications.
 - **Zero Loss of Configuration**: Extracts pre-existing aliases into `~/.zsh_aliases` and preserves custom exports in `~/.zsh_custom_legacy`.
 - **Automated Font Provisioning**: Downloads and registers all four styles of MesloLGS NF (`Regular`, `Bold`, `Italic`, `Bold Italic`) directly into `~/Library/Fonts`.
 - **Architectural Portability**: Automatically handles Homebrew prefix differences between Apple Silicon (`/opt/homebrew`) and Intel (`/usr/local`).
@@ -88,10 +88,10 @@ All modifications are preceded by an automated backup routine:
 
 | Setting / Asset | Backup Target | Preservation Mode |
 | :--- | :--- | :--- |
-| Original shell files (`.zshrc`, `.zprofile`, `.zshenv`) | `~/.terminal_pink_backup_YYYYMMDD_HHMMSS/` | Automatic snapshot |
-| User aliases (including embedded `.zshrc` definitions) | `~/.zsh_aliases` | Extracted and linked |
-| Custom environment variables & PATH declarations | `~/.zsh_custom_legacy` | Extracted and sourced |
-| Terminal preferences | Property list snapshot | Cached in backup folder |
+| Original shell files (`.zshrc`, `.zprofile`, `.zshenv`, etc.) | `~/.local/state/pink-mac-terminal/original-backup/` | Original-state manifest snapshot (preserved across re-runs; symlinks unlinked, never overwritten) |
+| User aliases (including embedded definitions) | `~/.zsh_aliases` | Extracted once from pre-install snapshot (deduplicated) |
+| Custom environment variables & PATH declarations | `~/.zsh_custom_legacy` | Extracted once from pre-install snapshot (deduplicated; review multi-line blocks) |
+| Terminal preferences | `original-backup/com.apple.Terminal.plist` | Exported via `defaults export` before reset and restored via `defaults import` |
 
 ---
 
@@ -110,7 +110,7 @@ All modifications are preceded by an automated backup routine:
 | :--- | :--- | :--- |
 | **Automation Suite** | `install.sh`, `cleanup.sh` | Turn-key deployment, backup preservation, and single-command rollback manager |
 | **Prompt Engine** | `~/.p10k.zsh` | Segmented pill Powerlevel10k prompt with blurred heads and transient prompt mode |
-| **Terminal Profiles** | Terminal.app Preferences | Dark mode plum (`PinkParadise.terminal`) and light mode strawberry milk (`PastelSakura.terminal`) |
+| **Terminal Profiles** | `~/.config/terminal-themes/` + Terminal.app | Auto-imports `PinkParadise.terminal`; `PastelSakura.terminal` is copied for optional manual import |
 | **iTerm2 Preset** | iTerm2 Color Presets | Equivalent cross-emulator color scheme preset (`PinkParadise.itermcolors`) |
 
 ---
